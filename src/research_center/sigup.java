@@ -3,6 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package research_center;
+import java.awt.Component;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import static javax.swing.JOptionPane.showMessageDialog;
 
 /**
  *
@@ -36,10 +44,10 @@ public class sigup extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        user_named = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        jPasswordField1 = new javax.swing.JPasswordField();
-        jPasswordField2 = new javax.swing.JPasswordField();
+        pass1 = new javax.swing.JPasswordField();
+        pass2 = new javax.swing.JPasswordField();
         jLabel6 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
@@ -99,7 +107,7 @@ public class sigup extends javax.swing.JFrame {
 
         jLabel5.setText("كلمة المرور");
 
-        jPasswordField2.addActionListener(this::jPasswordField2ActionPerformed);
+        pass2.addActionListener(this::pass2ActionPerformed);
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 102, 102));
@@ -109,6 +117,7 @@ public class sigup extends javax.swing.JFrame {
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("تاكيد");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setBackground(new java.awt.Color(0, 102, 102));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -123,12 +132,12 @@ public class sigup extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(44, 44, 44)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pass1, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGap(51, 51, 51)
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 256, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPasswordField2, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(user_named, javax.swing.GroupLayout.PREFERRED_SIZE, 256, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pass2, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(100, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -154,15 +163,15 @@ public class sigup extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(user_named, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pass1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPasswordField2, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pass2, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(41, 41, 41)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel6)
@@ -195,9 +204,9 @@ public class sigup extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jPasswordField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField2ActionPerformed
+    private void pass2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pass2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jPasswordField2ActionPerformed
+    }//GEN-LAST:event_pass2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
          login LoginFrame = new login();
@@ -205,6 +214,78 @@ public class sigup extends javax.swing.JFrame {
          LoginFrame.pack();
          LoginFrame.setLocationRelativeTo(null);
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+      
+       String user_names,password1,password2,query;
+       String SUrl,SUser,Spass;
+       SUrl = "jdbc:MySQL://localhost:3306/center_ac";
+       SUser = "root";
+       Spass = "";
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(SUrl,SUser,Spass);
+            Statement st = con.createStatement();
+            if("".equals(user_named.getText())){
+                JOptionPane.showMessageDialog(new JFrame() ,"ادخل الاسم  " ,  "error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+            else if("".equals(pass1.getText())){
+                JOptionPane.showMessageDialog(new JFrame() ,"ادخلكلمة المرور 1  " ,  "error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+            else if("".equals(pass2.getText())){
+                JOptionPane.showMessageDialog(new JFrame() ,"ادخ لكلمة المرور 2  " ,  "error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+           else if(!pass1.getText().equals(pass2.getText())){
+               JOptionPane.showMessageDialog(new JFrame(), "كلمتا المرور غير متطابقتين!",
+                   "error", JOptionPane.ERROR_MESSAGE);
+               
+           }
+           else {
+                             
+               
+               user_names = user_named.getText();
+               password1 = pass1.getText();
+               password2 = pass2.getText();
+               // System.out.println(password1);
+               // 1. تعديل أسماء الأعمدة لتطابق جدولك الفعلي (PASSWORD و PASSWORD_1)
+               query = "INSERT INTO user_login(USER_NAME, PASSWORD, PASSWORD_1) " +
+               "VALUES('" + user_names + "', '" + password1 + "', '" + password2 + "')";
+
+               // 2. تفعيل أمر التنفيذ لحفظ البيانات فعلياً في الجدول
+               st.executeUpdate(query);
+
+               // 3. تفريغ الحقول وإظهار رسالة النجاح مرة واحدة
+               user_named.setText("");
+               pass1.setText("");
+               pass2.setText("");
+               showMessageDialog(null, "تمت الاضافه بنجاح 😊");
+               home homeFrame = new home();
+               homeFrame.setVisible(true);
+               homeFrame.pack();
+               homeFrame.setLocationRelativeTo(null);
+               this.dispose();
+
+
+}
+
+               
+           
+           
+           
+        
+           
+            
+           
+           
+        } catch (Exception e) {
+            // System.out.println("انقر على زر التشغيل   "+e.getMessage());
+            System.out.println("error /n" + e.getMessage());
+        }
+
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -244,8 +325,10 @@ public class sigup extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JPasswordField jPasswordField2;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JPasswordField pass1;
+    private javax.swing.JPasswordField pass2;
+    private javax.swing.JTextField user_named;
     // End of variables declaration//GEN-END:variables
+
+  
 }

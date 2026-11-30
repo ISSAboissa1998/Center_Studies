@@ -3,6 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package research_center;
+import java.awt.Component;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import static javax.swing.JOptionPane.showMessageDialog;
 
 /**
  *
@@ -39,19 +47,17 @@ public class login extends javax.swing.JFrame {
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
+        addnameu = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        jPasswordField2 = new javax.swing.JPasswordField();
+        addpassu = new javax.swing.JPasswordField();
         jButton1 = new javax.swing.JButton();
         jLabel7 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        blogin = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("LOGIN");
         setMaximizedBounds(new java.awt.Rectangle(800, 500, 500, 500));
-        setMaximumSize(new java.awt.Dimension(800, 500));
-        setPreferredSize(new java.awt.Dimension(800, 500));
 
         leftlogin1.setBackground(new java.awt.Color(255, 255, 255));
         leftlogin1.setMaximumSize(new java.awt.Dimension(800, 500));
@@ -142,19 +148,19 @@ public class login extends javax.swing.JFrame {
         leftlogin1.add(jLabel5);
         jLabel5.setBounds(730, 100, 70, 20);
 
-        jTextField4.setText("                                                        ادخل الاسم");
-        jTextField4.setToolTipText("");
-        leftlogin1.add(jTextField4);
-        jTextField4.setBounds(500, 130, 240, 30);
+        addnameu.setToolTipText("");
+        addnameu.addActionListener(this::addnameuActionPerformed);
+        leftlogin1.add(addnameu);
+        addnameu.setBounds(500, 130, 240, 30);
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel6.setText("كلمة المرور");
         leftlogin1.add(jLabel6);
         jLabel6.setBounds(710, 170, 90, 20);
 
-        jPasswordField2.addActionListener(this::jPasswordField2ActionPerformed);
-        leftlogin1.add(jPasswordField2);
-        jPasswordField2.setBounds(500, 200, 240, 30);
+        addpassu.addActionListener(this::addpassuActionPerformed);
+        leftlogin1.add(addpassu);
+        addpassu.setBounds(500, 200, 240, 30);
 
         jButton1.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jButton1.setForeground(new java.awt.Color(0, 103, 103));
@@ -170,12 +176,12 @@ public class login extends javax.swing.JFrame {
         leftlogin1.add(jLabel7);
         jLabel7.setBounds(610, 300, 170, 40);
 
-        jButton2.setBackground(new java.awt.Color(0, 102, 102));
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("تسجيل دخول");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-        leftlogin1.add(jButton2);
-        jButton2.setBounds(640, 250, 100, 30);
+        blogin.setBackground(new java.awt.Color(0, 102, 102));
+        blogin.setForeground(new java.awt.Color(255, 255, 255));
+        blogin.setText("تسجيل دخول");
+        blogin.addActionListener(this::bloginActionPerformed);
+        leftlogin1.add(blogin);
+        blogin.setBounds(640, 250, 100, 30);
 
         jLabel1.setBackground(new java.awt.Color(255, 255, 255));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -198,13 +204,70 @@ public class login extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        home homeFrame = new home();
-        homeFrame.setVisible(true);
-        homeFrame.pack();
-        homeFrame.setLocationRelativeTo(null);
-        this.dispose();
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void bloginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bloginActionPerformed
+       
+       String User_names,password1,password2,query;
+       String SUrl,SUser,Spass;
+       SUrl = "jdbc:MySQL://localhost:3306/center_ac";
+       SUser = "root";
+       Spass = "";
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(SUrl,SUser,Spass);
+            Statement st = con.createStatement();
+            if("".equals(addnameu.getText())){
+                JOptionPane.showMessageDialog(new JFrame() ,"ادخل الاسم  " ,  "error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+            else if("".equals(addpassu.getText())){
+                JOptionPane.showMessageDialog(new JFrame() ,"ادخلكلمة المرور 1  " ,  "error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+          
+
+           else {
+                             
+               
+               User_names = addnameu.getText();
+               password1 = addpassu.getText();
+               
+               // System.out.println(password1);
+               // 1. تعديل أسماء الأعمدة لتطابق جدولك الفعلي (PASSWORD و PASSWORD_1)
+              query = "SELECT * FROM user_login WHERE USER_NAME ";
+
+               // 2. تفعيل أمر التنفيذ لحفظ البيانات فعلياً في الجدول
+               st.executeUpdate(query);
+
+               // 3. تفريغ الحقول وإظهار رسالة النجاح مرة واحدة
+               addnameu.setText("");
+               addpassu.setText("");
+               
+              
+               home homeFrame = new home();
+               homeFrame.setVisible(true);
+               homeFrame.pack();
+               homeFrame.setLocationRelativeTo(null);
+               this.dispose();
+
+
+}
+
+               
+           
+           
+           
+        
+           
+            
+           
+           
+        } catch (Exception e) {
+            // System.out.println("انقر على زر التشغيل   "+e.getMessage());
+            System.out.println("error /n" + e.getMessage());
+        }
+        
+
+    }//GEN-LAST:event_bloginActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         sigup sigupFrame = new sigup();
@@ -217,9 +280,13 @@ public class login extends javax.swing.JFrame {
 
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void jPasswordField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField2ActionPerformed
+    private void addpassuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addpassuActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jPasswordField2ActionPerformed
+    }//GEN-LAST:event_addpassuActionPerformed
+
+    private void addnameuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addnameuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_addnameuActionPerformed
 
     /**
      * @param args the command line arguments
@@ -247,8 +314,10 @@ public class login extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField addnameu;
+    private javax.swing.JPasswordField addpassu;
+    private javax.swing.JButton blogin;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -262,8 +331,6 @@ public class login extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPasswordField jPasswordField2;
-    private javax.swing.JTextField jTextField4;
     private javax.swing.JPanel leftlogin1;
     // End of variables declaration//GEN-END:variables
 }

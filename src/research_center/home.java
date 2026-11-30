@@ -107,8 +107,6 @@ public class home extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("home");
         setBackground(new java.awt.Color(255, 255, 255));
-        setMaximumSize(new java.awt.Dimension(1000, 1000));
-        setPreferredSize(new java.awt.Dimension(800, 500));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setMaximumSize(new java.awt.Dimension(1000, 1000));
@@ -143,6 +141,11 @@ public class home extends javax.swing.JFrame {
         );
 
         jLabel6.setIcon(new javax.swing.ImageIcon("C:\\Users\\LCS\\OneDrive\\المستندات\\NetBeansProjects\\Research_Center\\src\\icon\\em50.png")); // NOI18N
+        jLabel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel6MouseClicked(evt);
+            }
+        });
 
         jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\LCS\\OneDrive\\المستندات\\NetBeansProjects\\Research_Center\\src\\icon\\save_outgoing_mail_50x50.png")); // NOI18N
 
@@ -406,6 +409,15 @@ public class home extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jLabel6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel6MouseClicked
+        // TODO add your handling code here:
+        homeadd homeaddFrame = new homeadd();
+        homeaddFrame.setVisible(true);
+        homeaddFrame.pack();
+        homeaddFrame.setLocationRelativeTo(null);
+       // this.dispose();
+    }//GEN-LAST:event_jLabel6MouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -471,4 +483,17 @@ public class home extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     // End of variables declaration//GEN-END:variables
+
+    //  private void jLabel6MouseClicked(java.awt.event.MouseEvent evt) {                                         
+       
+
+        // private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(sigUp.class.getName());
+
+   // }
+        //homeadd homeaddFrame = new homeadd();
+        
+        //homeaddFrame.javax.swing.;
+        //homeaddFrame.pack();
+        //homeaddFrame.setLocationRelativeTo(null);
+        //this.dispose();
 }
