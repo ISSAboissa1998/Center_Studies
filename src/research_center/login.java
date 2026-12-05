@@ -220,23 +220,25 @@ public class login extends javax.swing.JFrame {
                         JOptionPane.ERROR_MESSAGE);
             }
             else if("".equals(addpassu.getText())){
-                JOptionPane.showMessageDialog(new JFrame() ,"ادخلكلمة المرور 1  " ,  "error",
+                JOptionPane.showMessageDialog(new JFrame() ,"ادخلكلمة المرور   " ,  "error",
                         JOptionPane.ERROR_MESSAGE);
             }
           
 
-           else {
+            else {
                              
                
-               User_names = addnameu.getText();
-               password1 = addpassu.getText();
+               User_names = addnameu.getText().trim();
+               password1 = new String(addpassu.getPassword()).trim();
                
                // System.out.println(password1);
-               // 1. تعديل أسماء الأعمدة لتطابق جدولك الفعلي (PASSWORD و PASSWORD_1)
-              query = "SELECT * FROM user_login WHERE USER_NAME ";
+               // 1. تعديل أسماء الأعمدة لتطابق جدولك الفعلي (PASSWORD و PASSWORD_1')
+              query = "SELECT * FROM user_login WHERE USER_NAME = '"+User_names+ "' AND PASSWORD = '"+password1+"'";
+              
 
                // 2. تفعيل أمر التنفيذ لحفظ البيانات فعلياً في الجدول
-               st.executeUpdate(query);
+               java.sql.ResultSet rs = st.executeQuery(query);
+               if(rs.next()){
 
                // 3. تفريغ الحقول وإظهار رسالة النجاح مرة واحدة
                addnameu.setText("");
@@ -248,19 +250,14 @@ public class login extends javax.swing.JFrame {
                homeFrame.pack();
                homeFrame.setLocationRelativeTo(null);
                this.dispose();
-
-
-}
-
+               }
+               else {
                
-           
-           
-           
-        
-           
-            
-           
-           
+               
+               javax.swing.JOptionPane.showMessageDialog(null, "كلمة المرور او اسم المساخدم غير صحيحة");
+               }
+           }
+         
         } catch (Exception e) {
             // System.out.println("انقر على زر التشغيل   "+e.getMessage());
             System.out.println("error /n" + e.getMessage());
