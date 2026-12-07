@@ -7,6 +7,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package research_center;
+import  com.toedter.calendar.JDayChooser;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.sql.Connection;
@@ -72,7 +75,6 @@ public class homeadd extends javax.swing.JFrame {
         jLabel13 = new javax.swing.JLabel();
         NUM_Den = new javax.swing.JTextField();
         jLabel14 = new javax.swing.JLabel();
-        DTATD_EMP = new javax.swing.JTextField();
         jLabel15 = new javax.swing.JLabel();
         OMU_EMP = new javax.swing.JTextField();
         jLabel16 = new javax.swing.JLabel();
@@ -89,6 +91,7 @@ public class homeadd extends javax.swing.JFrame {
         Uint_emp = new javax.swing.JRadioButton();
         jButton1 = new javax.swing.JButton();
         EMP_B = new javax.swing.JRadioButton();
+        DTATD_EMP = new com.toedter.calendar.JDateChooser();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -186,8 +189,6 @@ public class homeadd extends javax.swing.JFrame {
 
         jLabel14.setText("تاريخ التعيين");
 
-        DTATD_EMP.addActionListener(this::DTATD_EMPActionPerformed);
-
         jLabel15.setText("الدرجه الوظيفيه");
 
         OMU_EMP.addActionListener(this::OMU_EMPActionPerformed);
@@ -233,12 +234,17 @@ public class homeadd extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(76, Short.MAX_VALUE)
+                .addContainerGap(125, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel13, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel12, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(Num_emp_Data, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(NUM_Den, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel15)
+                            .addComponent(NUM_Den, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(NUM_DEG_EMP, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel16, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(OMU_EMP, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(Num_emp_Data, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel17, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(ADREESD_DATA_emp, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel18, javax.swing.GroupLayout.Alignment.TRAILING)
@@ -246,20 +252,16 @@ public class homeadd extends javax.swing.JFrame {
                     .addComponent(jLabel19, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(Stat_EMP, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel20, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel16, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel14, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(DTATD_EMP, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel15, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(OMU_EMP, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(NUM_DEG_EMP, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(EMP_B, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(OFEC_EMP, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(Dep_NAME, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(Uint_emp, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(Uint_emp)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(Dep_NAME)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(OFEC_EMP)
-                            .addComponent(EMP_B))))
+                            .addComponent(jLabel14)
+                            .addComponent(DTATD_EMP, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(154, 154, 154)
+                        .addComponent(jLabel12)))
                 .addGap(60, 60, 60)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -306,11 +308,14 @@ public class homeadd extends javax.swing.JFrame {
                 .addGap(30, 30, 30)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(jLabel12))
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel14))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(fnamed_emp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Num_emp_Data, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(fnamed_emp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(Num_emp_Data, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(DTATD_EMP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
@@ -322,66 +327,63 @@ public class homeadd extends javax.swing.JFrame {
                 .addGap(8, 8, 8)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(jLabel14))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Thnamed_emp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(DTATD_EMP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
                     .addComponent(jLabel15))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(FOnamed_emp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Thnamed_emp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(NUM_DEG_EMP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
+                    .addComponent(jLabel5)
                     .addComponent(jLabel16))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Enumber_c, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(FOnamed_emp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(OMU_EMP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
+                    .addComponent(jLabel6)
                     .addComponent(jLabel17))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Pnumer_ph, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Enumber_c, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(ADREESD_DATA_emp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel8)
+                    .addComponent(jLabel7)
                     .addComponent(jLabel18))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Mname_MOM, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Pnumer_ph, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(OAB_EMP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel9)
+                    .addComponent(jLabel8)
                     .addComponent(jLabel19))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Pss_Num_pas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Mname_MOM, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Stat_EMP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel11)
+                    .addComponent(jLabel9)
                     .addComponent(jLabel20))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Pss_Num_pas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(OFEC_EMP))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel11)
+                    .addComponent(Dep_NAME))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Generd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(OFEC_EMP)
-                        .addComponent(Dep_NAME)
-                        .addComponent(Uint_emp)))
+                    .addComponent(Uint_emp))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 37, Short.MAX_VALUE)
+                        .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
                         .addGap(19, 19, 19))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(EMP_B)
@@ -392,7 +394,7 @@ public class homeadd extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 593, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 763, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -448,10 +450,6 @@ public class homeadd extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_NUM_DenActionPerformed
 
-    private void DTATD_EMPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DTATD_EMPActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_DTATD_EMPActionPerformed
-
     private void OMU_EMPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_OMU_EMPActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_OMU_EMPActionPerformed
@@ -491,10 +489,11 @@ public class homeadd extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        int numper_phone,number_contry,ACCOUNT_num,JOP_RINK,financial_number;
+        int numper_phone,ACCOUNT_num,JOP_RINK,financial_number;
+        long number_contry ;
         LocalDate Data_emp ;
         String FERST_NAME,LIST_NAME,FATHER_NAME,FAMILY_NAME,NAME_MOM,BLOOD_GROUP,HOME_ADDRESS,DEGREE,GENDER,
-               ASSU_EMP,EMP_STATE,ID_EMP_PAS,query;
+               ASSU_EMP = null,EMP_STATE,ID_EMP_PAS,query;
        String SUrl,SUser,Spass;
 
        
@@ -544,104 +543,109 @@ public class homeadd extends javax.swing.JFrame {
               else if("".equals(NUM_Den.getText())){
              JOptionPane.showMessageDialog(new JFrame() ,"ادخل الرقم المالي   " ,  "error",
                         JOptionPane.ERROR_MESSAGE);} 
-              else if("".equals(DTATD_EMP.getText())){
-             JOptionPane.showMessageDialog(new JFrame() ,"ادخل  تاريخ التعين   " ,  "error",
-                        JOptionPane.ERROR_MESSAGE);} 
-              else if("".equals(NUM_DEG_EMP.getText())){
-             JOptionPane.showMessageDialog(new JFrame() ,"ادخل  الدرجة الوظيفيه   " ,  "error",
-                        JOptionPane.ERROR_MESSAGE);}
-              else if("".equals(OMU_EMP.getText())){
-             JOptionPane.showMessageDialog(new JFrame() ,"ادخل  المؤهل العملي  " ,  "error",
-                        JOptionPane.ERROR_MESSAGE);}
-              else if("".equals(ADREESD_DATA_emp.getText())){
-             JOptionPane.showMessageDialog(new JFrame() ,"ادخل عنوان السكن " ,  "error",
-                        JOptionPane.ERROR_MESSAGE);}
-              else if("".equals(OAB_EMP.getText())){
-             JOptionPane.showMessageDialog(new JFrame() ,"قصيلة الدم " ,  "error",
-                        JOptionPane.ERROR_MESSAGE);} 
-              else if("".equals(Generd.getSelectedItem().toString())){
-             JOptionPane.showMessageDialog(new JFrame() ,"حدد الجنس   " ,  "error",
-                        JOptionPane.ERROR_MESSAGE);} 
-              else if("".equals(Stat_EMP.getSelectedItem().toString())){
-             JOptionPane.showMessageDialog(new JFrame() ," عليك الاختيار بين ما اذا كان موظف او عظو هيئة التدريس   " ,  "error",
-                        JOptionPane.ERROR_MESSAGE);}
-           else if("".equals(OFEC_EMP.isSelected()||Dep_NAME.isSelected()||Uint_emp.isSelected()||EMP_B.isSelected())){
-             JOptionPane.showMessageDialog(new JFrame() ," عليك اختيار الصفة الوظيفيه " ,  "error",
-                        JOptionPane.ERROR_MESSAGE);}
-           
-           
-          //(!pass1.getText().equals(pass2.getText())){
-             //  JOptionPane.showMessageDialog(new JFrame(), "كلمتا المرور غير متطابقتين!",
-                //   "error", JOptionPane.ERROR_MESSAGE);
-               
-          
-           else {
-                             
-               
-    
-               //// full  name emp 
-               FERST_NAME = fnamed_emp.getText();
-               LIST_NAME = Lnamed_emp.getText();
-               FATHER_NAME = Thnamed_emp.getText();
-               FAMILY_NAME = FOnamed_emp.getText();   
-               NAME_MOM = Mname_MOM.getText();
-               //// full name 
-               // رقم الوطنس  
-               number_contry = Integer.parseInt(Enumber_c.getText().trim());
-              // رقم الهاتق 
-               numper_phone =   Integer.parseInt(Pnumer_ph.getText().trim()); 
-          
-               //رقم المالي
-               ACCOUNT_num =  Integer.parseInt(NUM_Den.getText().trim());
-               
-                     //الدرجة الوظيفيه      
-               JOP_RINK = Integer.parseInt(NUM_DEG_EMP.getText().trim()); 
-             //  الرقم الوظيفي 
-               financial_number = Integer.parseInt(Num_emp_Data.getText().trim());
-               // مزال علاوة 
-               
-               ///
-               /// فصيله الدم
-               BLOOD_GROUP = Pss_Num_pas.getText();
-               /// home addrrs 
-               HOME_ADDRESS = ADREESD_DATA_emp.getText();
-               //GENDER
-               GENDER = Generd.getSelectedItem().toString();
-               //DEGREE
-               DEGREE = OMU_EMP.getText();
-               // تكليف
-               if(OFEC_EMP.isSelected()){
-                   ASSU_EMP = OFEC_EMP.getText();
-               }
-               else if (Dep_NAME.isSelected()){
-               ASSU_EMP = Dep_NAME.getText();
-               }
-                else if (Uint_emp.isSelected()){
-               ASSU_EMP = Uint_emp.getText();
-               }
-               // الصفه
-               EMP_STATE = Stat_EMP.getSelectedItem().toString();
-               /// رقم الاثبات الشخصى 
-               ID_EMP_PAS = Pss_Num_pas.getText();
-               //,,,;
-               query = "INSERT INTO emplye(e_Fname,e_Lname,e_Tname,e_Sname,num_cu,ID_EMp,num_phone,"
-                       + "name_mom,pr_id_number,num_staff,Accou_num,hier_data,job_rank,degree_emp,"
-                       + "home_address,blood_type,emp_state,assignument_role,gender)"
-                       + "VALUES('" + FERST_NAME + "' , '" + LIST_NAME + "' , '" + FATHER_NAME + "','"+ FAMILY_NAME +   "')";
- 
-               // 1. تعديل أسماء الأعمدة لتطابق جدولك الفعلي (PASSWORD و PASSWORD_1)
-         //   //   query = "INSERT INTO user_login(USER_NAME, PASSWORD, PASSWORD_1) " +
-             //  "VALUES('" + user_names + "', '" + password1 + "', '" + password2 + "')";
+              else if(DTATD_EMP.getDate()==null) {
+                  JOptionPane.showMessageDialog(new JFrame() ,"ادخل  تاريخ التعين   " ,  "error",
+                          JOptionPane.ERROR_MESSAGE);
+                    } else if("".equals(NUM_DEG_EMP.getText())){
+                        JOptionPane.showMessageDialog(new JFrame() ,"ادخل  الدرجة الوظيفيه   " ,  "error",
+                                JOptionPane.ERROR_MESSAGE);}
+                    else if("".equals(OMU_EMP.getText())){
+                        JOptionPane.showMessageDialog(new JFrame() ,"ادخل  المؤهل العملي  " ,  "error",
+                                JOptionPane.ERROR_MESSAGE);}
+                    else if("".equals(ADREESD_DATA_emp.getText())){
+                        JOptionPane.showMessageDialog(new JFrame() ,"ادخل عنوان السكن " ,  "error",
+                                JOptionPane.ERROR_MESSAGE);}
+                    else if("".equals(OAB_EMP.getText())){
+                        JOptionPane.showMessageDialog(new JFrame() ,"قصيلة الدم " ,  "error",
+                                JOptionPane.ERROR_MESSAGE);}
+                    else if("".equals(Generd.getSelectedItem().toString())){
+                        JOptionPane.showMessageDialog(new JFrame() ,"حدد الجنس   " ,  "error",
+                                JOptionPane.ERROR_MESSAGE);}
+                    else if("".equals(Stat_EMP.getSelectedItem().toString())){
+                        JOptionPane.showMessageDialog(new JFrame() ," عليك الاختيار بين ما اذا كان موظف او عظو هيئة التدريس   " ,  "error",
+                                JOptionPane.ERROR_MESSAGE);}
+                    else if("".equals(OFEC_EMP.isSelected()||Dep_NAME.isSelected()||Uint_emp.isSelected()||EMP_B.isSelected())){
+                        JOptionPane.showMessageDialog(new JFrame() ," عليك اختيار الصفة الوظيفيه " ,  "error",
+                                JOptionPane.ERROR_MESSAGE);}
 
-               // 2. تفعيل أمر التنفيذ لحفظ البيانات فعلياً في الجدول
-            //   st.executeUpdate(query);
-
-               // 3. تفريغ الحقول وإظهار رسالة النجاح مرة واحدة
-             //  user_named.setText("");
-              // pass1.setText("");
-             //  pass2.setText("");
-               showMessageDialog(null, "تمت الاضافه بنجاح 😊");
-  }
+                    
+                    
+                    else {
+                        
+                        
+                        
+                        //// full  name emp
+                        FERST_NAME = fnamed_emp.getText();
+                        LIST_NAME = Lnamed_emp.getText();
+                        FATHER_NAME = Thnamed_emp.getText();
+                        FAMILY_NAME = FOnamed_emp.getText();
+                        NAME_MOM = Mname_MOM.getText();
+                        //// full name
+                        // رقم الوطنس
+                        number_contry = Long.parseLong(Enumber_c.getText().trim());
+                        // رقم الهاتق
+                        numper_phone =   Integer.parseInt(Pnumer_ph.getText().trim());
+                        
+                        //رقم المالي
+                        ACCOUNT_num =  Integer.parseInt(NUM_Den.getText().trim());
+                        
+                        //الدرجة الوظيفيه
+                        JOP_RINK = Integer.parseInt(NUM_DEG_EMP.getText().trim());
+                        //  الرقم الوظيفي
+                        financial_number = Integer.parseInt(Num_emp_Data.getText().trim());
+                        // مزال علاوة
+                        
+                        ///
+                        /// فصيله الدم
+                        BLOOD_GROUP = Pss_Num_pas.getText();
+                        /// home addrrs
+                        HOME_ADDRESS = ADREESD_DATA_emp.getText();
+                        //GENDER
+                        GENDER = Generd.getSelectedItem().toString();
+                        //DEGREE
+                        DEGREE = OMU_EMP.getText();
+                        // تكليف
+                        if(OFEC_EMP.isSelected()){
+                            ASSU_EMP = OFEC_EMP.getText();
+                        }
+                        else if (Dep_NAME.isSelected()){
+                            ASSU_EMP = Dep_NAME.getText();
+                        }
+                        else if (Uint_emp.isSelected()){
+                            ASSU_EMP = Uint_emp.getText();
+                        }
+                        else if (EMP_B.isSelected()){
+                            ASSU_EMP = EMP_B.getText();
+                        }
+                        // الصفه
+                        EMP_STATE = Stat_EMP.getSelectedItem().toString();
+                        /// رقم الاثبات الشخصى
+                        ID_EMP_PAS = Pss_Num_pas.getText();
+                        // تاريخ التعين
+                        Data_emp = DTATD_EMP.getDate().toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDate();
+                        //,,,;
+                        query = "INSERT INTO emplye(e_Fname,e_Lname,e_Tname,e_Sname,num_cu,num_phone,"
+                                + "name_mom,pr_id_number,num_staff,Accou_num,hier_data,job_rank,degree_emp,"
+                                + "home_address,blood_type,emp_state,assignment_role,gender)"
+                                + "VALUES('" + FERST_NAME + "' , '" + LIST_NAME + "' , '" + FATHER_NAME + "','"+ FAMILY_NAME +
+                                "','"+number_contry +"','"+numper_phone+"','"+NAME_MOM+"','"+ID_EMP_PAS+"','"
+                                +financial_number+"','"+ACCOUNT_num+"','"+Data_emp+"','"+JOP_RINK+"','"
+                                +DEGREE+"','"+HOME_ADDRESS+"','"+BLOOD_GROUP+"','"+EMP_STATE+"','"
+                                + ASSU_EMP +"','"+ GENDER+"')";
+                        
+                        // 1. تعديل أسماء الأعمدة لتطابق جدولك الفعلي (PASSWORD و PASSWORD_1)
+                        //   //   query = "INSERT INTO user_login(USER_NAME, PASSWORD, PASSWORD_1) " +
+                        //  "VALUES('" + user_names + "', '" + password1 + "', '" + password2 + "')";
+                        
+                        // 2. تفعيل أمر التنفيذ لحفظ البيانات فعلياً في الجدول
+                         st.executeUpdate(query);
+                        
+                        // 3. تفريغ الحقول وإظهار رسالة النجاح مرة واحدة
+                        // user_named.setText("");
+                        // pass1.setText("");
+                        //  pass2.setText("");
+                        showMessageDialog(null, "تمت الاضافه بنجاح 😊");
+                    }
         }
 
 
@@ -688,7 +692,7 @@ public class homeadd extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField ADREESD_DATA_emp;
-    private javax.swing.JTextField DTATD_EMP;
+    private com.toedter.calendar.JDateChooser DTATD_EMP;
     private javax.swing.JRadioButton Dep_NAME;
     private javax.swing.JRadioButton EMP_B;
     private javax.swing.JTextField Enumber_c;

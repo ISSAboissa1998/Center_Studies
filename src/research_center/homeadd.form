@@ -29,7 +29,7 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="jPanel1" alignment="1" pref="593" max="32767" attributes="0"/>
+          <Component id="jPanel1" alignment="1" pref="763" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
@@ -60,12 +60,19 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="1" attributes="0">
-                  <EmptySpace pref="76" max="32767" attributes="0"/>
+                  <EmptySpace pref="125" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="jLabel13" alignment="1" min="-2" max="-2" attributes="0"/>
-                      <Component id="jLabel12" alignment="1" min="-2" max="-2" attributes="0"/>
-                      <Component id="Num_emp_Data" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
-                      <Component id="NUM_Den" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                      <Group type="103" alignment="1" groupAlignment="0" attributes="0">
+                          <Group type="103" alignment="0" groupAlignment="0" attributes="0">
+                              <Component id="jLabel15" min="-2" max="-2" attributes="0"/>
+                              <Component id="NUM_Den" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                              <Component id="NUM_DEG_EMP" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                              <Component id="jLabel16" alignment="1" min="-2" max="-2" attributes="0"/>
+                              <Component id="OMU_EMP" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="Num_emp_Data" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                      </Group>
                       <Component id="jLabel17" alignment="1" min="-2" max="-2" attributes="0"/>
                       <Component id="ADREESD_DATA_emp" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
                       <Component id="jLabel18" alignment="1" min="-2" max="-2" attributes="0"/>
@@ -73,21 +80,17 @@
                       <Component id="jLabel19" alignment="1" min="-2" max="-2" attributes="0"/>
                       <Component id="Stat_EMP" alignment="1" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel20" alignment="1" min="-2" max="-2" attributes="0"/>
-                      <Component id="jLabel16" alignment="1" min="-2" max="-2" attributes="0"/>
-                      <Component id="jLabel14" alignment="1" min="-2" max="-2" attributes="0"/>
-                      <Component id="DTATD_EMP" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
-                      <Component id="jLabel15" alignment="1" min="-2" max="-2" attributes="0"/>
-                      <Component id="OMU_EMP" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
-                      <Component id="NUM_DEG_EMP" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                      <Component id="EMP_B" alignment="1" min="-2" max="-2" attributes="0"/>
+                      <Component id="OFEC_EMP" alignment="1" min="-2" max="-2" attributes="0"/>
+                      <Component id="Dep_NAME" alignment="1" min="-2" max="-2" attributes="0"/>
+                      <Component id="Uint_emp" alignment="1" min="-2" max="-2" attributes="0"/>
                       <Group type="102" alignment="1" attributes="0">
-                          <Component id="Uint_emp" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="Dep_NAME" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="1" attributes="0">
-                              <Component id="OFEC_EMP" min="-2" max="-2" attributes="0"/>
-                              <Component id="EMP_B" min="-2" max="-2" attributes="0"/>
+                              <Component id="jLabel14" min="-2" max="-2" attributes="0"/>
+                              <Component id="DTATD_EMP" min="-2" pref="157" max="-2" attributes="0"/>
                           </Group>
+                          <EmptySpace min="-2" pref="154" max="-2" attributes="0"/>
+                          <Component id="jLabel12" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace min="-2" pref="60" max="-2" attributes="0"/>
@@ -151,11 +154,15 @@
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel12" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jLabel14" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="fnamed_emp" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="Num_emp_Data" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="fnamed_emp" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="Num_emp_Data" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <Component id="DTATD_EMP" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
@@ -170,81 +177,77 @@
                   <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="jLabel4" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="jLabel14" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="Thnamed_emp" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="DTATD_EMP" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jLabel5" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel15" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="FOnamed_emp" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="Thnamed_emp" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="NUM_DEG_EMP" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jLabel6" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jLabel5" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel16" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="Enumber_c" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="FOnamed_emp" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="OMU_EMP" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jLabel7" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jLabel6" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel17" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="Pnumer_ph" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="Enumber_c" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="ADREESD_DATA_emp" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jLabel8" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jLabel7" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel18" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="Mname_MOM" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="Pnumer_ph" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="OAB_EMP" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jLabel9" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jLabel8" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel19" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="Pss_Num_pas" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="Mname_MOM" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="Stat_EMP" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jLabel11" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jLabel9" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel20" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="Pss_Num_pas" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="OFEC_EMP" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="jLabel11" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="Dep_NAME" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="Generd" min="-2" max="-2" attributes="0"/>
-                      <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                          <Component id="OFEC_EMP" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="Dep_NAME" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="Uint_emp" alignment="3" min="-2" max="-2" attributes="0"/>
-                      </Group>
+                      <Component id="Uint_emp" alignment="0" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
-                          <Component id="jButton1" pref="37" max="32767" attributes="0"/>
+                          <Component id="jButton1" pref="32" max="32767" attributes="0"/>
                           <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
@@ -458,11 +461,6 @@
             <Property name="text" type="java.lang.String" value="&#x62a;&#x627;&#x631;&#x64a;&#x62e; &#x627;&#x644;&#x62a;&#x639;&#x64a;&#x64a;&#x646;"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="DTATD_EMP">
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="DTATD_EMPActionPerformed"/>
-          </Events>
-        </Component>
         <Component class="javax.swing.JLabel" name="jLabel15">
           <Properties>
             <Property name="text" type="java.lang.String" value="&#x627;&#x644;&#x62f;&#x631;&#x62c;&#x647; &#x627;&#x644;&#x648;&#x638;&#x64a;&#x641;&#x64a;&#x647;"/>
@@ -574,6 +572,8 @@
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="EMP_BActionPerformed"/>
           </Events>
+        </Component>
+        <Component class="com.toedter.calendar.JDateChooser" name="DTATD_EMP">
         </Component>
       </SubComponents>
     </Container>
